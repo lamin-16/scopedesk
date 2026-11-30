@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}New program{% endblock %}
+{% block content %}
+<h1>New program</h1>
+<p class="section-hint">Copy the program's published scope exactly. One pattern per line. Leave a box empty if it doesn't apply.</p>
+
+<form method="post" class="card">
+  <label for="name">Program name</label>
+  <input type="text" id="name" name="name" required placeholder="Example Corp – Bug Bounty">
+
+  <label for="notes">Notes (rate limits, excluded vulnerability classes, program URL…)</label>
+  <textarea id="notes" name="notes" style="font-family:var(--sans);min-height:50px"></textarea>
+
+  <h2 style="margin-top:22px">In scope</h2>
+  <div class="row">
+    <div>
+      <label for="in_domains">Domains (one per line — use *.example.com for all subdomains)</label>
+      <textarea id="in_domains" name="in_domains" placeholder="example.com&#10;*.example.com"></textarea>
+    </div>
+    <div>
+      <label for="in_ips">IP ranges (one per line, CIDR or bare IP)</label>
+      <textarea id="in_ips" name="in_ips" placeholder="203.0.113.0/24"></textarea>
+    </div>
+  </div>
+
+  <h2>Out of scope (always wins over the above)</h2>
+  <div class="row">
+    <div>
+      <label for="out_domains">Excluded domains</label>
+      <textarea id="out_domains" name="out_domains" placeholder="staging.example.com"></textarea>
+    </div>
+    <div>
+      <label for="out_ips">Excluded IP ranges</label>
+      <textarea id="out_ips" name="out_ips"></textarea>
+    </div>
+  </div>
+
+  <div style="margin-top:18px">
+    <button type="submit">Save program</button>
+    <a class="btn btn-ghost" href="{{ url_for('dashboard') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

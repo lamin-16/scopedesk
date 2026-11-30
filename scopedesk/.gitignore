@@ -1,0 +1,10 @@
+# Runtime data — never commit real findings, scope checks, or program scope
+*.db
+*.log
+__pycache__/
+*.pyc
+
+# Keep only the example scope file tracked; however you name your own
+# real programs' scope files, they stay local, not in the repo.
+*.json
+!scope.example.json

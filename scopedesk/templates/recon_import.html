@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Import recon report · {{ program['name'] }}{% endblock %}
+{% block content %}
+<h1>Import recon report</h1>
+<p class="muted">{{ program['name'] }}</p>
+<p class="section-hint">
+  Run <code class="mono">python3 recon.py scope.json example.com</code> on your
+  device first, using this program's own scope file and one of its in-scope
+  domains (recon.py is a separate, offline tool — this page does not run it
+  or touch the network itself), then bring the JSON report it writes in here.
+</p>
+
+{% if error %}
+<div class="result-box result-denied"><strong>{{ error }}</strong></div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data" class="card">
+  <label for="report">Report file (.json)</label>
+  <input type="file" id="report" name="report" accept="application/json,.json">
+
+  <label for="pasted">…or paste its contents</label>
+  <textarea id="pasted" name="pasted" placeholder="{&quot;program&quot;: ..., &quot;hosts&quot;: [...] }"></textarea>
+
+  <div style="margin-top:18px">
+    <button type="submit">Import</button>
+    <a class="btn btn-ghost" href="{{ url_for('program_detail', program_id=program['id']) }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

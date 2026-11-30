@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}{{ program['name'] }}{% endblock %}
+{% block content %}
+<h1>{{ program['name'] }}</h1>
+{% if program['notes'] %}<p class="muted">{{ program['notes'] }}</p>{% endif %}
+
+<h2>Scope</h2>
+<div class="card">
+  <div class="row">
+    <div>
+      <div class="muted" style="font-size:12.5px;margin-bottom:6px">IN SCOPE — domains</div>
+      {% for d in scope.in_scope.domains %}<div class="mono">{{ d }}</div>{% else %}<div class="muted mono">—</div>{% endfor %}
+    </div>
+    <div>
+      <div class="muted" style="font-size:12.5px;margin-bottom:6px">IN SCOPE — IP ranges</div>
+      {% for d in scope.in_scope.ip_ranges %}<div class="mono">{{ d }}</div>{% else %}<div class="muted mono">—</div>{% endfor %}
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <div>
+      <div class="muted" style="font-size:12.5px;margin-bottom:6px">OUT OF SCOPE — domains</div>
+      {% for d in scope.out_of_scope.domains %}<div class="mono">{{ d }}</div>{% else %}<div class="muted mono">—</div>{% endfor %}
+    </div>
+    <div>
+      <div class="muted" style="font-size:12.5px;margin-bottom:6px">OUT OF SCOPE — IP ranges</div>
+      {% for d in scope.out_of_scope.ip_ranges %}<div class="mono">{{ d }}</div>{% else %}<div class="muted mono">—</div>{% endfor %}
+    </div>
+  </div>
+</div>
+
+<h2>Check a target</h2>
+<form method="post" action="{{ url_for('program_check', program_id=program['id']) }}" class="card" style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+  <div style="flex:1;min-width:220px">
+    <label for="target" style="margin-top:0">Domain, URL, or IP</label>
+    <input type="text" id="target" name="target" class="mono" placeholder="app.example.com" required>
+  </div>
+  <button type="submit">Check</button>
+</form>
+
+{% if last_result %}
+<div class="result-box {{ 'result-allowed' if last_result.allowed else 'result-denied' }}">
+  <span class="pill {{ 'pill-allowed' if last_result.allowed else 'pill-denied' }}">
+    {{ 'ALLOWED' if last_result.allowed else 'DENIED' }}
+  </span>
+  <span class="mono" style="margin-left:8px">{{ last_result.target }}</span>
+  <div class="muted" style="margin-top:6px">{{ last_result.reason }}</div>
+</div>
+{% endif %}
+
+{% if recent_checks %}
+<details style="margin:6px 0 10px">
+  <summary class="muted" style="cursor:pointer">Recent checks ({{ recent_checks|length }})</summary>
+  <table style="margin-top:8px">
+    <tr><th>Target</th><th>Verdict</th><th>Reason</th><th>When</th></tr>
+    {% for c in recent_checks %}
+    <tr>
+      <td class="mono">{{ c['target'] }}</td>
+      <td><span class="pill {{ 'pill-allowed' if c['allowed'] else 'pill-denied' }}">{{ 'ALLOWED' if c['allowed'] else 'DENIED' }}</span></td>
+      <td class="muted">{{ c['reason'] }}</td>
+      <td class="muted mono">{{ c['checked_at'][:16] }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</details>
+{% endif %}
+
+<div style="display:flex;justify-content:space-between;align-items:center">
+  <h2 style="margin-bottom:0">Recon targets</h2>
+  <a class="btn btn-ghost" href="{{ url_for('recon_import', program_id=program['id']) }}">Import recon report</a>
+</div>
+<div class="card" style="padding:0">
+  {% if recon_targets %}
+  <table>
+    <tr><th>Host</th><th>Scope</th><th>IPs</th><th>HTTP</th><th>Title</th><th>Imported</th></tr>
+    {% for t in recon_targets %}
+    <tr>
+      <td class="mono">{{ t['host'] }}</td>
+      <td><span class="pill {{ 'pill-allowed' if t['scope_allowed'] else 'pill-denied' }}">{{ 'ALLOWED' if t['scope_allowed'] else 'DENIED' }}</span></td>
+      <td class="mono muted">{{ t['resolved_ips'] or '—' }}</td>
+      <td class="mono">{{ t['http_status'] or '—' }}</td>
+      <td class="muted">{{ t['http_title'] or '—' }}</td>
+      <td class="muted mono">{{ t['imported_at'][:10] }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <div class="empty">No recon report imported yet.</div>
+  {% endif %}
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:center">
+  <h2 style="margin-bottom:0">Findings</h2>
+  <a class="btn" href="{{ url_for('finding_new', program_id=program['id']) }}">+ Add finding</a>
+</div>
+<div class="card" style="padding:0">
+  {% if findings %}
+  <table>
+    <tr><th>Target</th><th>Title</th><th>Severity</th><th>Status</th><th>Added</th></tr>
+    {% for f in findings %}
+    <tr>
+      <td class="mono">{{ f['target'] }}</td>
+      <td>{{ f['title'] }}</td>
+      <td><span class="pill pill-{{ f['severity'] }}">{{ f['severity'] }}</span></td>
+      <td class="muted">{{ f['status'] }}</td>
+      <td class="muted mono">{{ f['created_at'][:10] }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <div class="empty">No findings recorded yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

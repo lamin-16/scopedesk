@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-labelledby="sd-title sd-desc">
+  <title id="sd-title">scopedesk</title>
+  <desc id="sd-desc">Candidate hosts flow through a scope checkpoint; only the ones inside a program's written scope pass through as ALLOWED, everything else is blocked as DENIED before it is ever touched.</desc>
+  <defs>
+    <clipPath id="sd-card"><rect width="1280" height="420" rx="20"/></clipPath>
+    <pattern id="sd-grid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M38 0H0V38" fill="none" stroke="#4FD1C5" stroke-opacity=".08"/>
+    </pattern>
+    <radialGradient id="sd-glow-ok" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#4FD1C5" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#4FD1C5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sd-glow-bad" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#E5534B" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#E5534B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sd-beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4FD1C5" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#4FD1C5" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#4FD1C5" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#sd-card)">
+    <rect width="1280" height="420" fill="#0F1115"/>
+    <rect width="1280" height="420" fill="url(#sd-grid)"/>
+
+    <!-- title block (x: 68-620) -->
+    <g font-family="'Segoe UI','Helvetica Neue',Roboto,Arial,sans-serif">
+      <text x="68" y="150" font-size="80" font-weight="800" letter-spacing="1" fill="#E6E9EF">scope<tspan fill="#4FD1C5">desk</tspan></text>
+      <text x="72" y="198" font-size="24" fill="#8992A3">Scope, recon, and findings for your own authorized</text>
+      <text x="72" y="228" font-size="24" fill="#8992A3">bug-bounty work — nothing here acts without you.</text>
+
+      <g font-size="17" fill="#8992A3">
+        <rect x="72" y="258" width="150" height="36" rx="18" fill="none" stroke="#4FD1C5" stroke-opacity=".7" stroke-width="2"/>
+        <text x="147" y="281" text-anchor="middle" fill="#4FD1C5">scope-first</text>
+        <rect x="234" y="258" width="168" height="36" rx="18" fill="none" stroke="#262B33" stroke-width="2"/>
+        <text x="318" y="281" text-anchor="middle">Python · Flask</text>
+        <rect x="414" y="258" width="206" height="36" rx="18" fill="none" stroke="#262B33" stroke-width="2"/>
+        <text x="517" y="281" text-anchor="middle">no autonomous exploits</text>
+      </g>
+
+      <text x="72" y="340" font-size="14" letter-spacing="2" fill="#4A535F">SCOPE_GATE.PY · RECON.PY · APP.PY</text>
+    </g>
+
+    <!-- checkpoint scene (x: 660-1260), all coordinates global/absolute -->
+    <text x="840" y="30" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Roboto,Arial,sans-serif" font-size="13" letter-spacing="1" fill="#4A535F">CANDIDATES</text>
+    <g fill="#8992A3">
+      <circle cx="700" cy="50" r="6"/>
+      <circle cx="760" cy="42" r="6"/>
+      <circle cx="820" cy="52" r="6"/>
+      <circle cx="730" cy="78" r="6"/>
+      <circle cx="790" cy="72" r="6"/>
+      <circle cx="850" cy="80" r="6"/>
+      <circle cx="770" cy="100" r="6"/>
+    </g>
+    <g stroke="#8992A3" stroke-opacity=".45" stroke-width="1.6" fill="none">
+      <path d="M700 50C780 90 850 110 910 142"/>
+      <path d="M760 42C810 80 860 100 912 140"/>
+      <path d="M820 52C860 85 895 105 918 138"/>
+      <path d="M730 78C800 105 865 118 912 143"/>
+      <path d="M790 72C840 95 880 112 915 140"/>
+      <path d="M850 80C880 100 900 118 920 138"/>
+      <path d="M770 100C830 118 880 128 915 143"/>
+    </g>
+
+    <!-- gate, centered around x=915 -->
+    <rect x="870" y="140" width="10" height="150" rx="4" fill="#262B33" stroke="#4FD1C5" stroke-opacity=".6"/>
+    <rect x="950" y="140" width="10" height="150" rx="4" fill="#262B33" stroke="#4FD1C5" stroke-opacity=".6"/>
+    <rect x="880" y="150" width="70" height="130" fill="#171A20" stroke="#262B33"/>
+    <rect x="880" y="198" width="70" height="16" fill="url(#sd-beam)"/>
+    <text x="915" y="322" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Roboto,Arial,sans-serif" font-size="14" letter-spacing="3" fill="#4FD1C5">SCOPE</text>
+
+    <!-- ALLOWED path: gate bottom-right -> right side of canvas -->
+    <path d="M955 225C1010 252 1050 263 1085 270" stroke="#4FD1C5" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M1072 263l16 7-5 17z" fill="#4FD1C5"/>
+    <ellipse cx="1140" cy="278" rx="110" ry="50" fill="url(#sd-glow-ok)"/>
+    <circle cx="1110" cy="278" r="22" fill="#132823" stroke="#4FD1C5" stroke-width="2.5"/>
+    <path d="M1101 278l6 7 13-15" stroke="#4FD1C5" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1140" y="284" font-family="'Segoe UI','Helvetica Neue',Roboto,Arial,sans-serif" font-size="20" font-weight="700" fill="#4FD1C5">ALLOWED</text>
+
+    <!-- DENIED path: gate bottom-left -> clear of the left text block (which ends at x=620) -->
+    <path d="M875 225C825 252 795 263 765 270" stroke="#E5534B" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M778 263l-16 7 5 17z" fill="#E5534B"/>
+    <ellipse cx="730" cy="278" rx="100" ry="50" fill="url(#sd-glow-bad)"/>
+    <circle cx="760" cy="278" r="22" fill="#2A1513" stroke="#E5534B" stroke-width="2.5"/>
+    <path d="M752 270l16 16M768 270l-16 16" stroke="#E5534B" stroke-width="3" stroke-linecap="round"/>
+    <text x="730" y="284" text-anchor="end" font-family="'Segoe UI','Helvetica Neue',Roboto,Arial,sans-serif" font-size="20" font-weight="700" fill="#E5534B">DENIED</text>
+  </g>
+
+  <!-- HUD corners -->
+  <g fill="none" stroke="#4FD1C5" stroke-opacity=".8" stroke-width="2.5" stroke-linecap="square">
+    <path d="M22 48V24H46"/>
+    <path d="M1258 48V24H1234"/>
+    <path d="M22 372V396H46"/>
+    <path d="M1258 372V396H1234"/>
+  </g>
+
+  <rect x="1.5" y="1.5" width="1277" height="417" rx="19" fill="none" stroke="#262B33" stroke-width="2"/>
+</svg>

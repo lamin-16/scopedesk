@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 24" width="1000" height="24" role="img" aria-label="Section divider">
+  <rect width="1000" height="24" rx="12" fill="#0F1115"/>
+  <path d="M20 12H480" stroke="#262B33" stroke-width="2"/>
+  <path d="M520 12H980" stroke="#262B33" stroke-width="2"/>
+  <circle cx="500" cy="12" r="5" fill="none" stroke="#4FD1C5" stroke-width="2.5"/>
+  <circle cx="500" cy="12" r="1.6" fill="#4FD1C5"/>
+</svg>

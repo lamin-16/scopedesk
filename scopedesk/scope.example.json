@@ -1,0 +1,12 @@
+{
+  "program": "Example Corp – Bug Bounty",
+  "in_scope": {
+    "domains": ["example.com", "*.example.com"],
+    "ip_ranges": ["203.0.113.0/24"]
+  },
+  "out_of_scope": {
+    "domains": ["staging.example.com"],
+    "ip_ranges": []
+  },
+  "notes": "Copy the program's published scope page into this file before every engagement. When in doubt, leave a target out and ask the program before testing it."
+}

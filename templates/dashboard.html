@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Programs{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+  <h1>Programs</h1>
+  <a class="btn" href="{{ url_for('program_new') }}">+ New program</a>
+</div>
+<p class="section-hint">One entry per bug-bounty program you work on. Each keeps its own scope and findings.</p>
+
+<div class="card" style="padding:0">
+  {% if programs %}
+  <table>
+    <tr><th>Program</th><th>Scope entries</th><th>Findings</th><th>Added</th></tr>
+    {% for p in programs %}
+    <tr>
+      <td><a href="{{ url_for('program_detail', program_id=p['id']) }}"><strong>{{ p['name'] }}</strong></a></td>
+      <td>{{ p['scope_count'] }}</td>
+      <td>{{ p['finding_count'] }}</td>
+      <td class="muted mono">{{ p['created_at'][:10] }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <div class="empty">No programs yet. Add the first one — paste in its published scope as you go.</div>
+  {% endif %}
+</div>
+{% endblock %}

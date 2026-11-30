@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}New finding · {{ program['name'] }}{% endblock %}
+{% block content %}
+<h1>New finding</h1>
+<p class="muted">{{ program['name'] }}</p>
+
+<form method="post" class="card">
+  <label for="target">Target</label>
+  <input type="text" id="target" name="target" class="mono" required placeholder="app.example.com/login">
+
+  <label for="title">Title</label>
+  <input type="text" id="title" name="title" required placeholder="Reflected XSS in search parameter">
+
+  <div class="row">
+    <div>
+      <label for="severity">Severity</label>
+      <select id="severity" name="severity" style="width:100%;background:var(--surface-2);
+              border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 10px">
+        <option value="info">info</option>
+        <option value="low">low</option>
+        <option value="medium">medium</option>
+        <option value="high" selected>high</option>
+        <option value="critical">critical</option>
+      </select>
+    </div>
+    <div>
+      <label for="status">Status</label>
+      <select id="status" name="status" style="width:100%;background:var(--surface-2);
+              border:1px solid var(--border);border-radius:6px;color:var(--text);padding:9px 10px">
+        <option value="open" selected>open</option>
+        <option value="confirmed">confirmed</option>
+        <option value="reported">reported</option>
+        <option value="fixed">fixed</option>
+        <option value="duplicate">duplicate</option>
+        <option value="not_applicable">not applicable</option>
+      </select>
+    </div>
+  </div>
+
+  <label for="description">Description / reproduction steps</label>
+  <textarea id="description" name="description" style="font-family:var(--sans);min-height:140px"></textarea>
+
+  <div style="margin-top:18px">
+    <button type="submit">Save finding</button>
+    <a class="btn btn-ghost" href="{{ url_for('program_detail', program_id=program['id']) }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}
